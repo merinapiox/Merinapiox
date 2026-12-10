@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO2 Performance</title>
+<meta name="claude:search" content="Web de NO2 Performance, un taller de detailing, corrección de pintura, Apple CarPlay e insonorización que también crea webs y CRM para concesionarios. Estética oscura con un túnel 3D de luces LED, barra de navegación translúcida, comparador antes y después, calculadora de precios y formulario de reserva de cita.">
+<meta name="description" content="Detailing, corrección de pintura, reparación de arañazos, Apple CarPlay y Android Auto, insonorización de puertas, y webs y CRM para concesionarios.">
+<meta name="theme-color" content="#06070a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-logo">NO<sub>2</sub></div>
+  <div class="ld-bar"><i></i></div>
+  <div class="ld-pct"><span id="pct">0</span>%</div>
+</div>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Navegación translúcida -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="NO2 Performance, inicio">
+    <span class="mark">NO<sub>2</sub></span><span class="brand-t">Performance</span>
+  </a>
+  <nav class="links" id="links" aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#concesionarios">Concesionarios</a>
+    <a href="#precios">Precios</a>
+    <a href="#nosotros">Nosotros</a>
+  </nav>
+  <a href="#reservar" class="btn btn-nav magnetic">Reservar cita</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  <span class="nav-progress" id="navProgress"></span>
+</header>
+
+<main id="top">
+
+<!-- HERO: túnel de lavado / luces LED en 3D -->
+<section class="hero">
+  <canvas id="speed" aria-hidden="true"></canvas>
+  <div class="tunnel-wrap" aria-hidden="true">
+    <div class="tunnel" id="tunnel">
+      <div class="wall w-top"></div><div class="wall w-bottom"></div>
+      <div class="wall w-left"></div><div class="wall w-right"></div>
+    </div>
+  </div>
+  <div class="hero-inner">
+    <p class="kicker reveal"><span class="dot"></span> Taller de detailing y estudio de software para el motor</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="split">Tu coche,</span></span>
+      <span class="line"><span class="split">otro nivel.</span></span>
+    </h1>
+    <p class="hero-sub reveal">Cuidamos tu coche como si fuera nuestro y construimos el software que mueve a los concesionarios. Un mismo taller, dos velocidades.</p>
+    <div class="hero-cta reveal">
+      <a href="#reservar" class="btn btn-main magnetic"><span>Reserva tu cita</span></a>
+      <a href="#concesionarios" class="btn btn-ghost magnetic"><span>Soy concesionario</span></a>
+    </div>
+  </div>
+  <a href="#servicios" class="scroll-hint" aria-label="Bajar a servicios"><span></span></a>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Detailing</span><b>✦</b><span>Corrección de pintura</span><b>✦</b><span>Arañazos</span><b>✦</b><span>Apple CarPlay</span><b>✦</b><span>Android Auto</span><b>✦</b><span>Insonorización</span><b>✦</b><span>Webs para concesionarios</span><b>✦</b><span>CRM y ERP</span><b>✦</b>
+    <span>Detailing</span><b>✦</b><span>Corrección de pintura</span><b>✦</b><span>Arañazos</span><b>✦</b><span>Apple CarPlay</span><b>✦</b><span>Android Auto</span><b>✦</b><span>Insonorización</span><b>✦</b><span>Webs para concesionarios</span><b>✦</b><span>CRM y ERP</span><b>✦</b>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="band" id="servicios">
+  <div class="head">
+    <h2 class="reveal">Todo lo que tu coche necesita.<br><span class="muted">Y lo que tu concesionario no sabía que necesitaba.</span></h2>
+    <div class="seg reveal" role="tablist" aria-label="Tipo de cliente">
+      <button role="tab" aria-selected="true" data-seg="particular" id="tab-particular">Para tu coche</button>
+      <button role="tab" aria-selected="false" data-seg="empresa" id="tab-empresa">Para concesionarios</button>
+      <span class="seg-pill"></span>
+    </div>
+  </div>
+  <div class="bento" id="bento" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<!-- ANTES / DESPUÉS -->
+<section class="band split-band" id="resultados">
+  <div class="ba-copy">
+    <h2 class="reveal">Del swirl al espejo.</h2>
+    <p class="reveal">Arrastra el control y mira lo que hace una corrección de pintura en dos pasos. Los hologramas y micro arañazos del lavado automático desaparecen y la pintura vuelve a reflejar.</p>
+    <ul class="ticks reveal">
+      <li>Medición del espesor de pintura antes de tocar nada</li>
+      <li>Pulido por zonas con luz de inspección</li>
+      <li>Protección final con sellador o cerámico</li>
+    </ul>
+  </div>
+  <div class="ba reveal" id="ba" style="--x:50%">
+    <div class="ba-panel before"><div class="swirls"></div><span class="ba-tag">Antes</span></div>
+    <div class="ba-panel after"><div class="reflect"></div><span class="ba-tag">Después</span></div>
+    <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Comparar antes y después">
+    <div class="ba-handle" aria-hidden="true"><span>⟷</span></div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="band" id="proceso">
+  <h2 class="reveal">Cómo trabajamos</h2>
+  <ol class="steps">
+    <li class="reveal"><b>Reserva</b><p>Eliges servicio, día y hora aquí mismo. Te confirmamos por WhatsApp.</p></li>
+    <li class="reveal"><b>Diagnóstico</b><p>Revisamos el coche contigo y te damos el precio cerrado antes de empezar.</p></li>
+    <li class="reveal"><b>Trabajo</b><p>Fotos del proceso para que veas qué se hace y cómo.</p></li>
+    <li class="reveal"><b>Entrega</b><p>Te explicamos cómo mantenerlo. Y si algo no te convence, lo repasamos.</p></li>
+  </ol>
+</section>
+
+<!-- CONCESIONARIOS -->
+<section class="band dealer" id="concesionarios">
+  <div class="dealer-copy">
+    <h2 class="reveal">Software para concesionarios, hecho por alguien que vive entre coches.</h2>
+    <p class="reveal">Una web rápida con tu stock y un CRM sencillo para tu equipo. Das de alta un coche una vez y se publica en tu web y en los portales. Los leads llegan a un solo sitio y nadie se queda sin respuesta.</p>
+    <div class="chips reveal">
+      <span>Stock y fichas</span><span>Leads unificados</span><span>Equipo y tareas</span><span>Multipublicación en portales</span><span>Web con SEO local</span>
+    </div>
+    <a href="#piloto" class="btn btn-main magnetic"><span>Quiero el piloto gratis</span></a>
+  </div>
+
+  <div class="crm reveal tilt" aria-label="Vista de ejemplo del CRM">
+    <div class="crm-top"><i></i><i></i><i></i><span>crm.no2performance.es</span></div>
+    <div class="crm-body">
+      <aside><b>NO<sub>2</sub> CRM</b><a class="on">Panel</a><a>Stock</a><a>Leads</a><a>Equipo</a><a>Portales</a></aside>
+      <div class="crm-main">
+        <div class="kpis">
+          <div><small>Vehículos en stock</small><strong data-count="48">0</strong></div>
+          <div><small>Leads esta semana</small><strong data-count="37">0</strong></div>
+          <div><small>Ventas del mes</small><strong data-count="12">0</strong></div>
+        </div>
+        <div class="crm-chart"><span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:48%"></span><span style="--h:75%"></span><span style="--h:58%"></span><span style="--h:88%"></span><span style="--h:70%"></span></div>
+        <table class="crm-table">
+          <tr><td>Seat León FR 2021</td><td><em class="ok">coches.net</em> <em class="ok">Milanuncios</em> <em class="ok">Wallapop</em></td><td class="r">18.900 €</td></tr>
+          <tr><td>BMW Serie 1 118d</td><td><em class="ok">coches.net</em> <em class="ok">Milanuncios</em> <em class="wait">Wallapop</em></td><td class="r">22.450 €</td></tr>
+          <tr><td>Kia Sportage HEV</td><td><em class="ok">coches.net</em> <em class="wait">Milanuncios</em> <em class="ok">Wallapop</em></td><td class="r">27.300 €</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="mock-note">Vista de ejemplo con datos ficticios</p>
+  </div>
+
+  <div class="webs">
+    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>autosgarcia.es</span></div><div class="bw bw1"><b>Encuentra tu próximo coche</b><div class="cards"><span></span><span></span><span></span></div></div></div>
+    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>motorplus.es/stock</span></div><div class="bw bw2"><b>48 vehículos disponibles</b><div class="rows"><span></span><span></span><span></span><span></span></div></div></div>
+    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>autosgarcia.es/seat-leon-fr</span></div><div class="bw bw3"><b>18.900 €</b><div class="car-mini"></div><em>Pedir cita para verlo</em></div></div>
+  </div>
+
+  <form class="card-form reveal" id="piloto" novalidate>
+    <h3>Piloto gratis de 30 días</h3>
+    <p class="muted">Buscamos 5 concesionarios para probar la web y el CRM sin coste. A cambio, solo tu opinión sincera.</p>
+    <div class="grid2">
+      <label>Concesionario<input name="empresa" required autocomplete="organization"></label>
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+      <label>Vehículos en stock<select name="stock"><option>Menos de 20</option><option>20 a 50</option><option>50 a 150</option><option>Más de 150</option></select></label>
+    </div>
+    <label>¿Qué es lo que más tiempo os quita hoy?<select name="dolor"><option>Publicar el stock en los portales</option><option>Responder y seguir los leads</option><option>No tener web propia o que no convierta</option><option>Organizar al equipo comercial</option><option>Otra cosa</option></select></label>
+    <label>Comentarios<textarea name="mensaje" rows="3"></textarea></label>
+    <button class="btn btn-main" type="submit"><span>Solicitar piloto</span></button>
+    <p class="form-msg" role="status"></p>
+  </form>
+</section>
+
+<!-- PRECIOS / CONFIGURADOR -->
+<section class="band" id="precios">
+  <div class="head">
+    <h2 class="reveal">Calcula tu precio</h2>
+    <p class="muted reveal">Precios orientativos con IVA incluido. El precio final lo cerramos al ver el coche, antes de empezar.</p>
+  </div>
+  <div class="calc reveal">
+    <div class="calc-in">
+      <label>Servicio<select id="cService"></select></label>
+      <fieldset class="sizes" id="cSizes"><legend>Tamaño del vehículo</legend></fieldset>
+      <label class="check"><input type="checkbox" id="cCombo"> Añadir lavado premium al servicio (−20%)</label>
+    </div>
+    <div class="calc-out">
+      <small>Desde</small>
+      <div class="price"><span id="cPrice">0</span> €<em id="cMonthly"></em></div>
+      <p id="cDesc" class="muted"></p>
+      <p class="tiny" id="cTime"></p>
+      <a href="#reservar" class="btn btn-main magnetic" id="cBook"><span>Reservar este servicio</span></a>
+    </div>
+  </div>
+  <div class="pricelist" id="pricelist"></div>
+</section>
+
+<!-- RESERVA -->
+<section class="band book" id="reservar">
+  <div class="book-copy">
+    <h2 class="reveal">Reserva tu cita</h2>
+    <p class="muted reveal">Elige servicio, día y franja. Te confirmamos en menos de 24 horas.</p>
+    <div class="contact reveal" id="contactBox"></div>
+  </div>
+  <form class="card-form" id="bookForm" novalidate>
+    <label>Servicio<select name="servicio" id="bService" required></select></label>
+    <div class="grid2">
+      <label>Tamaño<select name="tamano" id="bSize"></select></label>
+      <label>Coche (marca y modelo)<input name="vehiculo" required placeholder="Ej. Golf GTI 2019"></label>
+      <label>Día<input type="date" name="fecha" id="bDate" required></label>
+      <label>Matrícula (opcional)<input name="matricula" autocapitalize="characters"></label>
+    </div>
+    <fieldset class="slots" id="bSlots"><legend>Franja horaria</legend></fieldset>
+    <div class="grid2">
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+    </div>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Notas<textarea name="notas" rows="2" placeholder="Estado del coche, dudas, si necesitas recogida…"></textarea></label>
+    <label class="check"><input type="checkbox" name="rgpd" required> Acepto que NO2 Performance use estos datos para gestionar mi cita.</label>
+    <button class="btn btn-main" type="submit"><span>Confirmar reserva</span></button>
+    <p class="form-msg" role="status"></p>
+  </form>
+</section>
+
+<!-- NOSOTROS -->
+<section class="band about" id="nosotros">
+  <div class="about-big reveal" data-t="NO₂" aria-hidden="true">NO₂</div>
+  <div>
+    <h2 class="reveal">El óxido nitroso es lo que le das a un motor para que rinda más.</h2>
+    <p class="reveal">NO2 Performance nació haciendo detailing, con la obsesión de dejar cada coche mejor de lo que llegó. Ahora sumamos pintura, electrónica e insonorización, y llevamos esa misma obsesión al software: webs y CRM pensados para concesionarios por alguien que desarrolla aplicaciones y entiende el día a día del sector.</p>
+    <div class="stats">
+      <div><strong>10</strong><span>servicios para particulares</span></div>
+      <div><strong>3</strong><span>soluciones para concesionarios</span></div>
+      <div><strong>1</strong><span>único interlocutor para todo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band" id="faq">
+  <h2 class="reveal">Preguntas frecuentes</h2>
+  <div class="faq">
+    <details class="reveal"><summary>¿Cuánto dura un tratamiento cerámico?</summary><p>Entre 2 y 3 años con un mantenimiento básico: lavado a mano y sin cepillos de túnel. Te damos una guía al entregar el coche.</p></details>
+    <details class="reveal"><summary>¿Se puede poner CarPlay en mi coche?</summary><p>En la mayoría de coches con pantalla de fábrica se puede añadir CarPlay y Android Auto inalámbricos con un módulo. Si no tiene pantalla, montamos una nueva. Dinos el modelo y año y te confirmamos.</p></details>
+    <details class="reveal"><summary>¿Todos los arañazos se pueden quitar?</summary><p>Los que se quedan en el barniz, sí. Si notas el arañazo con la uña, probablemente llega a la pintura y lo valoramos en persona.</p></details>
+    <details class="reveal"><summary>¿Cómo funciona el piloto para concesionarios?</summary><p>Durante 30 días usas la web y el CRM con tu stock real sin pagar nada. Al final decides si seguir con la cuota mensual o no. Sin permanencia.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-big">NO<sub>2</sub> PERFORMANCE</div>
+  <div class="foot-row">
+    <span>© <span id="year"></span> NO2 Performance</span>
+    <span id="footLinks"></span>
+    <a href="admin.html">Acceso equipo</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
