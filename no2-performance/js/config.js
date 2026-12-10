@@ -7,4 +7,7 @@ window.NO2_CONFIG = {
   instagram: "",          // usuario sin @, ej. "no2performance"
   email: "",              // correo de contacto
   ciudad: "Barcelona",    // zona de servicio que se muestra en la web
+  // Fotos reales del antes/después (misma toma y encuadre). Pon los archivos en img/ y escribe la ruta.
+  fotoAntes: "",          // ej. "img/antes.jpg"
+  fotoDespues: "",        // ej. "img/despues.jpg"
 };

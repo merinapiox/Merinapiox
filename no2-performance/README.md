@@ -15,6 +15,7 @@ js/api.js           Acceso a Supabase por REST (o modo demo con localStorage)
 js/main.js          Efectos e interacción de la web
 js/admin.js         Lógica del panel
 supabase/schema.sql Tablas, seguridad (RLS) y función de franjas libres
+img/                Logos originales y, cuando las tengas, fotos del antes/después
 docs/plan-negocio.md Paso 1: catálogo, precios y guion de validación con concesionarios
 ```
 
@@ -35,6 +36,6 @@ Abre http://localhost:8080. Sin configurar Supabase funciona en **modo demo**: l
 La *anon key* es pública por diseño. La seguridad la ponen las políticas RLS: la web solo puede **crear** reservas y leads; leer y modificar requiere iniciar sesión.
 
 ## Siguientes pasos
-- Fotos reales de trabajos en la galería y en el antes/después.
+- Fotos reales del antes/después: guárdalas en `img/` y pon sus rutas en `fotoAntes` y `fotoDespues` de `js/config.js`.
 - Avisos automáticos (email o WhatsApp) al recibir una reserva con una Edge Function de Supabase.
 - Paso 3 del plan: convertir el panel en CRM multiempresa con stock de vehículos.

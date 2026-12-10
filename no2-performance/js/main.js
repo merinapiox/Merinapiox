@@ -37,54 +37,50 @@ setTimeout(() => loaded = true, 2500);
   pctEl.textContent = Math.floor(pct);
   loader.style.setProperty("--p", pct + "%");
   if (pct < 100) requestAnimationFrame(tick);
-  else setTimeout(() => { loader.classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); }, 250);
+  else setTimeout(() => { loader.classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); lightsOn(); }, 250);
 })();
 if (reduce) { loaded = true; }
 
-/* ---------- Titular letra a letra ---------- */
-let ci = 0;
-$$(".split").forEach(el => {
-  el.innerHTML = [...el.textContent].map(ch => ch === " " ? " " : `<span class="ch" style="--i:${ci++}">${esc(ch)}</span>`).join("");
-});
-
-/* ---------- Estelas de velocidad (canvas) ---------- */
-const cv = $("#speed"), ctx = cv.getContext("2d");
-let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, 2), mx = .5, my = .5, heroVisible = true;
-const parts = Array.from({ length: 140 }, () => newPart(true));
-function newPart(rand) {
-  const a = Math.random() * Math.PI * 2;
-  return { a, d: rand ? Math.random() * 600 : Math.random() * 40, v: 2 + Math.random() * 6, hot: Math.random() < .12 };
-}
-function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
-const ro = new ResizeObserver(size); ro.observe(cv);
-function frame() {
-  if (heroVisible) {
-    ctx.clearRect(0, 0, W, H);
-    const cx = W * (.5 + (mx - .5) * .12), cy = H * (.5 + (my - .5) * .12), max = Math.hypot(W, H) * .6;
-    for (const p of parts) {
-      p.d += p.v * (1 + p.d / 160); p.v *= 1.004;
-      if (p.d > max) Object.assign(p, newPart(false));
-      const len = Math.min(120, p.v * 6 + p.d * .08);
-      const x1 = cx + Math.cos(p.a) * p.d, y1 = cy + Math.sin(p.a) * p.d;
-      const x0 = cx + Math.cos(p.a) * (p.d - len), y0 = cy + Math.sin(p.a) * (p.d - len);
-      const alpha = Math.min(1, p.d / 220) * .8;
-      ctx.strokeStyle = p.hot ? `rgba(255,120,60,${alpha})` : `rgba(140,215,255,${alpha * .7})`;
-      ctx.lineWidth = p.hot ? 1.6 : 1;
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-    }
+/* ---------- Techo de hexágonos LED ---------- */
+const hexSvg = $("#hexes"), R = 56, hw = Math.sqrt(3) * R, hexes = [];
+{
+  const NS = "http://www.w3.org/2000/svg";
+  for (let row = 0; row < 8; row++) for (let col = 0; col < 19; col++) {
+    const cx = col * hw + (row % 2 ? hw / 2 : 0) - 10, cy = row * R * 1.5 + 20;
+    const pts = Array.from({ length: 6 }, (_, k) => { const a = Math.PI / 180 * (60 * k - 30); return `${(cx + (R - 6) * Math.cos(a)).toFixed(1)},${(cy + (R - 6) * Math.sin(a)).toFixed(1)}`; }).join(" ");
+    const h = document.createElementNS(NS, "polygon"); h.setAttribute("points", pts); h.setAttribute("class", "hx");
+    hexSvg.appendChild(h); hexes.push({ el: h, d: Math.hypot(cx - 900, cy * 2) });
   }
-  if (!reduce) requestAnimationFrame(frame);
+  hexes.sort((x, y) => x.d - y.d);
 }
-frame();
+function lightsOn() {
+  hexes.forEach((h, i) => setTimeout(() => {
+    h.el.classList.add("on");
+    if (!reduce && Math.random() < .25) { setTimeout(() => h.el.classList.remove("on"), 70); setTimeout(() => h.el.classList.add("on"), 160); }
+  }, reduce ? 0 : 300 + i * 9 + Math.random() * 120));
+}
+
+/* ---------- Coche: trazos que se dibujan, lámpara de inspección y ruedas ---------- */
+let heroVisible = true, mx = .5, my = .5;
+$$(".car-wire path").forEach(p => { const L = Math.ceil(p.getTotalLength()) + 2; p.style.setProperty("--len", L); });
+const car = $("#car"), lamp = $("#lamp"), w1 = $("#w1"), w2 = $("#w2");
+$("#hero").addEventListener("pointermove", e => {
+  const m = car.getScreenCTM(); if (!m) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  lamp.setAttribute("cx", pt.x.toFixed(0)); lamp.setAttribute("cy", pt.y.toFixed(0));
+});
+$("#hero").addEventListener("pointerleave", () => lamp.setAttribute("cx", -500));
+if (!fine && !reduce) { // en móvil la lámpara recorre el coche sola
+  let t = 0;
+  (function idle() { if (heroVisible) { t += .008; lamp.setAttribute("cx", (500 + Math.sin(t) * 420).toFixed(0)); lamp.setAttribute("cy", (170 + Math.cos(t * 1.7) * 40).toFixed(0)); } requestAnimationFrame(idle); })();
+}
 const heroObs = new IntersectionObserver(e => heroVisible = e[0].isIntersecting);
 heroObs.observe($(".hero"));
 
-/* ---------- Ratón: túnel, brillo y botones magnéticos ---------- */
-const tw = $(".tunnel-wrap"), tunnel = $("#tunnel"), cursor = $(".cursor");
+/* ---------- Ratón: brillo y botones magnéticos ---------- */
+const cursor = $(".cursor");
 addEventListener("pointermove", e => {
   mx = e.clientX / innerWidth; my = e.clientY / innerHeight;
-  tw.style.setProperty("--px", 50 + (mx - .5) * 24 + "%");
-  tw.style.setProperty("--py", 50 + (my - .5) * 24 + "%");
   if (fine) { cursor.style.setProperty("--cx", e.clientX + "px"); cursor.style.setProperty("--cy", e.clientY + "px"); }
 }, { passive: true });
 if (fine && !reduce) $$(".magnetic").forEach(b => {
@@ -96,8 +92,8 @@ if (fine && !reduce) $$(".magnetic").forEach(b => {
   b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
 });
 
-/* ---------- Scroll: navegación, túnel, barra de progreso, NO2 que se llena ---------- */
-const nav = $("#nav"), prog = $("#navProgress"), heroInner = $(".hero-inner"), aboutBig = $(".about-big");
+/* ---------- Scroll: navegación, barra de progreso, coche que avanza ---------- */
+const nav = $("#nav"), prog = $("#navProgress"), heroInner = $(".hero-inner"), stage = $(".stage");
 let lastY = 0;
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
@@ -107,13 +103,12 @@ function onScroll() {
   lastY = y;
   prog.style.setProperty("--sp", h > 0 ? y / h : 0);
   const k = Math.min(1, y / innerHeight);
-  tunnel.style.setProperty("--tz", k * 900 + "px");
-  tunnel.style.setProperty("--rz", k * 8 + "deg");
-  heroInner.style.transform = `translateY(${k * 120}px) scale(${1 - k * .08})`;
-  heroInner.style.opacity = 1 - k * 1.2;
-  const r = aboutBig.getBoundingClientRect();
-  const f = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height * .2)));
-  aboutBig.style.setProperty("--fill", (100 - f * 100) + "%");
+  if (!reduce) {
+    stage.style.transform = `translateX(${k * 18}%)`;
+    w1.style.setProperty("--rot", y * .9 + "deg"); w2.style.setProperty("--rot", y * .9 + "deg");
+    heroInner.style.transform = `translateY(${k * 80}px)`;
+    heroInner.style.opacity = 1 - k * 1.4;
+  }
 }
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
@@ -184,6 +179,9 @@ document.fonts && document.fonts.ready.then(() => renderSeg($('[aria-selected="t
 
 /* ---------- Antes / después ---------- */
 const ba = $("#ba"), baR = $("#baRange");
+if (C.fotoAntes && C.fotoDespues) {
+  [[".before", C.fotoAntes], [".after", C.fotoDespues]].forEach(([sel, src]) => { const el = $(sel, ba); el.classList.add("photo"); el.style.backgroundImage = `url("${encodeURI(src)}")`; });
+}
 baR.addEventListener("input", () => ba.style.setProperty("--x", baR.value + "%"));
 if (!reduce) {
   const baObs = new IntersectionObserver(e => {

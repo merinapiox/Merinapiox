@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <style>
 .adm{max-width:1240px;margin:0 auto;padding:110px max(4vw,16px) 60px}
@@ -35,8 +35,11 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="no2-mark" viewBox="0 0 200 100"><rect width="200" height="100" fill="#fff"/><rect x="4" y="4" width="90" height="92" fill="#000"/><text x="49" y="81.5" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="88" fill="#fff">N</text><text x="145" y="81.5" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="88" fill="#000">O</text><text x="188" y="22" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="15" fill="#000">2</text></symbol>
+</defs></svg>
 <header class="nav scrolled">
-  <a href="index.html" class="brand"><span class="mark">NO<sub>2</sub></span><span class="brand-t">Panel</span></a>
+  <a href="index.html" class="brand" aria-label="Volver a la web"><svg class="logo" viewBox="0 0 200 100" aria-hidden="true"><use href="#no2-mark"/></svg><span class="brand-t">PANEL</span></a>
   <span style="margin-left:auto" id="who" class="tiny"></span>
   <button class="btn btn-ghost" id="logout" hidden><span>Salir</span></button>
 </header>
