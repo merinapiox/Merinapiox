@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NO2 Performance</title>
-<meta name="claude:search" content="Web de NO2 Performance, un taller de detailing, corrección de pintura, Apple CarPlay e insonorización que también crea webs y CRM para concesionarios. Estética en blanco y negro con una cabina de detailing de hexágonos LED y un coche que se revela bajo la luz, barra de navegación translúcida, comparador antes y después, calculadora de precios y formulario de reserva de cita.">
+<meta name="claude:search" content="Web de NO2 Performance, un taller de detailing, corrección de pintura, Apple CarPlay e insonorización que también crea webs y CRM para concesionarios. Estética en blanco y negro con una cabina de detailing de hexágonos LED, un editor que escribe el código del CRM, barra de navegación translúcida, comparador antes y después, calculadora de precios y formulario de reserva de cita.">
 <meta name="description" content="Detailing, corrección de pintura, reparación de arañazos, Apple CarPlay y Android Auto, insonorización de puertas, y webs y CRM para concesionarios.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -62,87 +62,51 @@
 
 <main id="top">
 
-<!-- HERO: cabina de detailing con techo de hexágonos LED -->
+<!-- HERO: cabina de detailing (techo LED) + el código con el que construimos el CRM -->
 <section class="hero" id="hero">
   <div class="ceiling" aria-hidden="true">
     <svg viewBox="0 0 1800 620" id="hexes"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
   </div>
-  <div class="hero-inner">
-    <p class="kicker reveal"><span class="dot"></span> Taller de detailing y estudio de software para el motor</p>
-    <h1 class="hero-title" aria-label="Tu coche, otro nivel.">
-      <span class="line" aria-hidden="true"><span class="w" style="--i:0">Tu</span> <span class="w" style="--i:1">coche,</span></span>
-      <span class="line" aria-hidden="true"><span class="w" style="--i:2">otro</span> <span class="w" style="--i:3">nivel.</span></span>
-    </h1>
-    <p class="hero-sub reveal">Cuidamos tu coche como si fuera nuestro y construimos el software que mueve a los concesionarios. Un mismo taller, dos velocidades.</p>
-    <div class="hero-cta reveal">
-      <a href="#reservar" class="btn btn-main magnetic"><span>Reserva tu cita</span></a>
-      <a href="#concesionarios" class="btn btn-ghost magnetic"><span>Soy concesionario</span></a>
+  <div class="hero-grid">
+    <div class="hero-inner">
+      <h1 class="hero-title" aria-label="Tu coche, otro nivel.">
+        <span class="line" aria-hidden="true"><span class="w" style="--i:0">Tu</span> <span class="w" style="--i:1">coche,</span></span>
+        <span class="line" aria-hidden="true"><span class="w" style="--i:2">otro</span> <span class="w" style="--i:3">nivel.</span></span>
+      </h1>
+      <p class="hero-sub reveal">Detailing, pintura y electrónica para tu coche. Y el software que mueve a los concesionarios, escrito por nosotros.</p>
+      <div class="hero-cta reveal">
+        <a href="#reservar" class="btn btn-main magnetic"><span>Reserva tu cita</span></a>
+        <a href="#concesionarios" class="btn btn-ghost magnetic"><span>Soy concesionario</span></a>
+      </div>
     </div>
+
+    <figure class="editor reveal" aria-label="Código de ejemplo del CRM para concesionarios">
+      <div class="ed-top">
+        <span class="ed-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ed-tabs" role="tablist" aria-label="Archivos">
+          <button role="tab" aria-selected="true" data-file="0">schema.sql</button>
+          <button role="tab" aria-selected="false" data-file="1">publicar.ts</button>
+          <button role="tab" aria-selected="false" data-file="2">leads.ts</button>
+        </div>
+      </div>
+      <pre class="ed-code" id="edCode"><code></code></pre>
+      <div class="ed-term" id="edTerm" aria-live="off"></div>
+      <figcaption class="ed-cap">Así construimos el CRM: base de datos con permisos por concesionario, publicación en portales y reparto de leads.</figcaption>
+    </figure>
   </div>
-  <div class="stage" aria-hidden="true">
-    <div class="floor"></div>
-    <svg class="car" id="car" viewBox="0 40 1000 360" preserveAspectRatio="xMidYMax meet">
-      <defs>
-        <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3a3a3a"/><stop offset=".28" stop-color="#121212"/><stop offset=".55" stop-color="#050505"/><stop offset=".8" stop-color="#181818"/><stop offset="1" stop-color="#060606"/>
-        </linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".5" stop-color="#0c0c0c"/><stop offset="1" stop-color="#000"/></linearGradient>
-        <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <radialGradient id="lampG"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <linearGradient id="reflFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
-        <mask id="reflMask"><rect x="-100" y="-100" width="1200" height="1000" fill="url(#reflFade)"/></mask>
-        <path id="bodyPath" d="M58 246C52 222 60 204 92 196L170 184C236 150 300 112 400 98C470 89 560 88 610 98C660 110 712 140 752 160C820 168 890 176 930 192C952 202 962 222 958 246L952 254L880 254A72 72 0 0 0 736 254L332 254A72 72 0 0 0 188 254L66 254Z"/>
-        <path id="dloPath" d="M318 176C372 136 430 112 500 106L598 106C636 112 672 134 702 160L318 176Z"/>
-        <clipPath id="bodyClip"><use href="#bodyPath"/></clipPath>
-        <g id="wheelG">
-          <circle r="58" fill="#060606" stroke="#2a2a2a" stroke-width="2"/>
-          <circle r="42" fill="#0d0d0d" stroke="#bdbdbd" stroke-width="2.5"/>
-          <g stroke="#d9d9d9" stroke-width="5" stroke-linecap="round"><line y1="-10" y2="-38"/><line y1="-10" y2="-38" transform="rotate(72)"/><line y1="-10" y2="-38" transform="rotate(144)"/><line y1="-10" y2="-38" transform="rotate(216)"/><line y1="-10" y2="-38" transform="rotate(288)"/></g>
-          <circle r="9" fill="#1a1a1a" stroke="#eee" stroke-width="2"/>
-        </g>
-      </defs>
-      <g id="carAll">
-        <ellipse cx="510" cy="312" rx="470" ry="10" fill="#fff" opacity=".07"/>
-        <g class="car-gloss">
-          <use href="#bodyPath" fill="url(#paint)"/>
-          <g clip-path="url(#bodyClip)">
-            <path d="M80 204C350 194 650 184 950 198" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" filter="url(#glow)"/>
-            <path d="M260 120C420 92 560 90 700 128" stroke="#fff" stroke-opacity=".25" stroke-width="6" fill="none" filter="url(#glow)"/>
-            <rect class="sweep" x="-160" y="60" width="160" height="220" fill="url(#band)" transform="skewX(-20)"/>
-            <circle id="lamp" cx="-500" cy="200" r="230" fill="url(#lampG)"/>
-          </g>
-          <use href="#dloPath" fill="url(#glass)"/>
-          <path d="M880 186C905 190 925 196 940 204L930 210C910 204 892 198 878 194Z" fill="#fff"/>
-          <path d="M96 198L160 188L162 196L100 206Z" fill="#5a5a5a"/>
-        </g>
-        <g class="car-wire">
-          <path d="M58 246C52 222 60 204 92 196L170 184C236 150 300 112 400 98C470 89 560 88 610 98C660 110 712 140 752 160C820 168 890 176 930 192C952 202 962 222 958 246L952 254L880 254A72 72 0 0 0 736 254L332 254A72 72 0 0 0 188 254L66 254Z"/>
-          <path d="M318 176C372 136 430 112 500 106L598 106C636 112 672 134 702 160L318 176Z"/>
-          <path class="soft" d="M520 106L512 172"/>
-          <path class="soft" d="M100 205C350 196 650 186 940 200"/>
-          <path class="soft" d="M512 172L520 250"/>
-          <path class="soft" d="M718 164L726 250"/>
-          <path class="soft" d="M334 244L734 244"/>
-          <path d="M688 166L710 160L716 170L692 174Z"/>
-          <path d="M880 186C905 190 925 196 940 204L930 210C910 204 892 198 878 194Z"/>
-          <path d="M96 198L160 188L162 196L100 206Z"/>
-        </g>
-        <g class="wheel" id="w1"><use href="#wheelG" x="260" y="254"/></g>
-        <g class="wheel" id="w2"><use href="#wheelG" x="808" y="254"/></g>
-      </g>
-      <use href="#carAll" transform="translate(0 624) scale(1 -1)" mask="url(#reflMask)" opacity=".22"/>
-    </svg>
-  </div>
-  <a href="#servicios" class="scroll-hint" aria-label="Bajar a servicios"><span></span></a>
+  <a href="#stack" class="scroll-hint" aria-label="Bajar"><span></span></a>
 </section>
 
-<!-- Marquee -->
-<div class="marquee" aria-hidden="true">
-  <div class="mq-track">
-    <span>Detailing</span><b>✦</b><span>Corrección de pintura</span><b>✦</b><span>Arañazos</span><b>✦</b><span>Apple CarPlay</span><b>✦</b><span>Android Auto</span><b>✦</b><span>Insonorización</span><b>✦</b><span>Webs para concesionarios</span><b>✦</b><span>CRM y ERP</span><b>✦</b>
-    <span>Detailing</span><b>✦</b><span>Corrección de pintura</span><b>✦</b><span>Arañazos</span><b>✦</b><span>Apple CarPlay</span><b>✦</b><span>Android Auto</span><b>✦</b><span>Insonorización</span><b>✦</b><span>Webs para concesionarios</span><b>✦</b><span>CRM y ERP</span><b>✦</b>
-  </div>
-</div>
+<!-- Cómo funciona el CRM en la nube -->
+<section class="stack" id="stack" aria-labelledby="stackTitle">
+  <h2 id="stackTitle" class="stack-title">Cómo funciona el CRM por dentro</h2>
+  <ol class="flow">
+    <li><b>Tu web y tu panel</b><span>TypeScript y Next.js</span><small>Rápida, con tu dominio y tu stock</small></li>
+    <li><b>API segura</b><span>Edge Functions</span><small>Cada concesionario solo ve sus datos</small></li>
+    <li><b>Base de datos</b><span>PostgreSQL en Supabase</span><small>Alojada en servidores de la UE</small></li>
+    <li><b>Portales</b><span>coches.net, Milanuncios, Wallapop</span><small>Publicas una vez, aparece en todos</small></li>
+  </ol>
+</section>
 
 <!-- SERVICIOS -->
 <section class="band" id="servicios">
@@ -172,7 +136,7 @@
     <div class="ba-panel before"><div class="swirls"></div><span class="ba-tag">Antes</span></div>
     <div class="ba-panel after"><div class="reflect"></div><span class="ba-tag">Después</span></div>
     <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Comparar antes y después">
-    <div class="ba-handle" aria-hidden="true"><span>⟷</span></div>
+    <div class="ba-handle" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
   </div>
 </section>
 
@@ -298,11 +262,7 @@
   <div>
     <h2 class="reveal">El óxido nitroso es lo que le das a un motor para que rinda más.</h2>
     <p class="reveal">NO2 Performance nació haciendo detailing, con la obsesión de dejar cada coche mejor de lo que llegó. Ahora sumamos pintura, electrónica e insonorización, y llevamos esa misma obsesión al software: webs y CRM pensados para concesionarios por alguien que desarrolla aplicaciones y entiende el día a día del sector.</p>
-    <div class="stats">
-      <div><strong>10</strong><span>servicios para particulares</span></div>
-      <div><strong>3</strong><span>soluciones para concesionarios</span></div>
-      <div><strong>1</strong><span>único interlocutor para todo</span></div>
-    </div>
+    <p class="about-sign">Un único interlocutor para tu coche y para el software de tu concesionario.</p>
   </div>
 </section>
 

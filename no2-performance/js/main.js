@@ -37,7 +37,7 @@ setTimeout(() => loaded = true, 2500);
   pctEl.textContent = Math.floor(pct);
   loader.style.setProperty("--p", pct + "%");
   if (pct < 100) requestAnimationFrame(tick);
-  else setTimeout(() => { loader.classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); lightsOn(); }, 250);
+  else setTimeout(() => { loader.classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); lightsOn(); setTimeout(() => showFile(0, true), 900); }, 250);
 })();
 if (reduce) { loaded = true; }
 
@@ -60,20 +60,107 @@ function lightsOn() {
   }, reduce ? 0 : 300 + i * 9 + Math.random() * 120));
 }
 
-/* ---------- Coche: trazos que se dibujan, lámpara de inspección y ruedas ---------- */
 let heroVisible = true, mx = .5, my = .5;
-$$(".car-wire path").forEach(p => { const L = Math.ceil(p.getTotalLength()) + 2; p.style.setProperty("--len", L); });
-const car = $("#car"), lamp = $("#lamp"), w1 = $("#w1"), w2 = $("#w2");
-$("#hero").addEventListener("pointermove", e => {
-  const m = car.getScreenCTM(); if (!m) return;
-  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-  lamp.setAttribute("cx", pt.x.toFixed(0)); lamp.setAttribute("cy", pt.y.toFixed(0));
-});
-$("#hero").addEventListener("pointerleave", () => lamp.setAttribute("cx", -500));
-if (!fine && !reduce) { // en móvil la lámpara recorre el coche sola
-  let t = 0;
-  (function idle() { if (heroVisible) { t += .008; lamp.setAttribute("cx", (500 + Math.sin(t) * 420).toFixed(0)); lamp.setAttribute("cy", (170 + Math.cos(t * 1.7) * 40).toFixed(0)); } requestAnimationFrame(idle); })();
+/* ---------- Editor de código del CRM ---------- */
+const FILES = [
+  { code: `-- Stock de cada concesionario
+create table vehiculos (
+  id          uuid primary key default gen_random_uuid(),
+  empresa_id  uuid not null references empresas,
+  marca       text not null,
+  modelo      text not null,
+  anio        int  check (anio > 1990),
+  km          int,
+  precio      numeric(10,2),
+  estado      text default 'disponible'
+);
+
+-- Cada concesionario solo ve lo suyo
+alter table vehiculos enable row level security;
+create policy "solo mi empresa" on vehiculos
+  using (empresa_id = (select empresa_id from perfiles
+                       where id = auth.uid()));`,
+    term: ["$ supabase db push", "Migración aplicada: vehiculos", "Políticas RLS activas: 1"] },
+  { code: `// Publica un coche en todos los portales a la vez
+export async function publicar(vehiculo: Vehiculo) {
+  const portales = [cochesNet, milanuncios, wallapop];
+
+  const resultados = await Promise.allSettled(
+    portales.map((portal) => portal.publicar(vehiculo))
+  );
+
+  await db.from("publicaciones").insert(
+    resultados.map((r, i) => ({
+      vehiculo_id: vehiculo.id,
+      portal: portales[i].nombre,
+      ok: r.status === "fulfilled",
+    }))
+  );
+}`,
+    term: ["$ npm test", "publicar.test.ts  3 pruebas superadas", "Seat León FR publicado en 3 portales"] },
+  { code: `// Un lead nuevo llega a un comercial en segundos
+export async function nuevoLead(lead: Lead) {
+  const comercial = await siguienteEnTurno(lead.empresa_id);
+
+  await db.from("leads").insert({
+    ...lead,
+    comercial_id: comercial.id,
+    estado: "nuevo",
+  });
+
+  await avisar(comercial, {
+    titulo: "Nuevo interesado",
+    texto: \`\${lead.nombre} pregunta por el \${lead.vehiculo}\`,
+  });
+}`,
+    term: ["$ git push origin main", "Pruebas superadas: 42", "Desplegado en producción (UE)"] },
+];
+const KW = new Set("create table primary key default references not null check alter enable row level security policy on using select from where and export async function const await return new let if else for of in import type".split(" "));
+const TY = new Set("uuid text int numeric Vehiculo Lead Promise".split(" "));
+function highlight(src) {
+  const re = /(--[^\n]*|\/\/[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w.]*)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index)); last = re.lastIndex;
+    if (m[1]) out += `<span class="t-c">${esc(m[1])}</span>`;
+    else if (m[2]) out += `<span class="t-s">${esc(m[2])}</span>`;
+    else if (m[3]) out += `<span class="t-n">${m[3]}</span>`;
+    else { const w = m[4]; out += KW.has(w) ? `<span class="t-k">${w}</span>` : TY.has(w) ? `<span class="t-t">${w}</span>` : esc(w); }
+  }
+  return out + esc(src.slice(last));
 }
+const edCode = $("#edCode code"), edTerm = $("#edTerm"), edTabs = $$(".ed-tabs button");
+let edFile = 0, edTimer = 0, edAuto = true;
+function showFile(i, typed) {
+  clearTimeout(edTimer); edFile = i;
+  edTabs.forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  const f = FILES[i], lines = f.code.split("\n").length;
+  edCode.parentElement.style.setProperty("--lines", lines);
+  edTerm.innerHTML = "";
+  const done = () => {
+    edCode.innerHTML = highlight(f.code) + '<span class="caret"></span>';
+    f.term.forEach((t, k) => edTimer = setTimeout(() => {
+      edTerm.insertAdjacentHTML("beforeend", `<div class="${k ? "ok" : "cmd"}">${k ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>' : ""}${esc(t)}</div>`);
+      if (k === f.term.length - 1 && edAuto) edTimer = setTimeout(() => showFile((edFile + 1) % FILES.length, true), 4200);
+    }, 350 + k * 450));
+  };
+  if (!typed || reduce) return done();
+  let n = 0;
+  (function type() {
+    n = Math.min(f.code.length, n + 3 + Math.floor(Math.random() * 4));
+    edCode.innerHTML = highlight(f.code.slice(0, n)) + '<span class="caret"></span>';
+    if (n < f.code.length) edTimer = setTimeout(type, 16); else done();
+  })();
+}
+edTabs.forEach((b, i) => b.addEventListener("click", () => { edAuto = false; showFile(i, false); }));
+$(".ed-tabs").addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const i = (edFile + (e.key === "ArrowRight" ? 1 : FILES.length - 1)) % FILES.length;
+  edAuto = false; showFile(i, false); edTabs[i].focus();
+});
+edCode.innerHTML = highlight(FILES[0].code);
+edCode.parentElement.style.setProperty("--lines", FILES[0].code.split("\n").length);
+
 const heroObs = new IntersectionObserver(e => heroVisible = e[0].isIntersecting);
 heroObs.observe($(".hero"));
 
@@ -92,8 +179,8 @@ if (fine && !reduce) $$(".magnetic").forEach(b => {
   b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
 });
 
-/* ---------- Scroll: navegación, barra de progreso, coche que avanza ---------- */
-const nav = $("#nav"), prog = $("#navProgress"), heroInner = $(".hero-inner"), stage = $(".stage");
+/* ---------- Scroll: navegación y barra de progreso ---------- */
+const nav = $("#nav"), prog = $("#navProgress"), heroGrid = $(".hero-grid");
 let lastY = 0;
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
@@ -104,10 +191,8 @@ function onScroll() {
   prog.style.setProperty("--sp", h > 0 ? y / h : 0);
   const k = Math.min(1, y / innerHeight);
   if (!reduce) {
-    stage.style.transform = `translateX(${k * 18}%)`;
-    w1.style.setProperty("--rot", y * .9 + "deg"); w2.style.setProperty("--rot", y * .9 + "deg");
-    heroInner.style.transform = `translateY(${k * 80}px)`;
-    heroInner.style.opacity = 1 - k * 1.4;
+    heroGrid.style.transform = `translateY(${k * 60}px)`;
+    heroGrid.style.opacity = 1 - k * 1.1;
   }
 }
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
