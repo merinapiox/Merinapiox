@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+/* ───────────── Design tokens ───────────── */
+@theme {
+  /* Paleta base (definida por el brief) */
+  --color-carbon: #09090b;
+  --color-pure: #fafafa;
+  --color-silver: #a1a1aa;
+  --color-bone: #f4f4f5;
+  /* Derivados neutros para superficies y líneas */
+  --color-graphite: #18181b;
+  --color-line: #27272a;
+  --color-ash: #52525b;
+
+  /* Tipografía geométrica */
+  --font-display: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Curvas de movimiento */
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-carbon);
+    color: var(--color-pure);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-pure);
+    color: var(--color-carbon);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-silver);
+    outline-offset: 4px;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Texto con reflejo cromado: gradiente estático, sin coste por frame */
+@utility chrome-text {
+  background: linear-gradient(180deg, #fafafa 0%, #fafafa 38%, #a1a1aa 62%, #e4e4e7 78%, #71717a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Barrido de brillo tipo carrocería: solo transform → compuesto en GPU */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -50% auto -50% -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgb(250 250 250 / 0.18), transparent);
+    transform: translateX(0) skewX(-18deg);
+    transition: transform 1.1s var(--ease-lux);
+    pointer-events: none;
+  }
+  &:hover::after {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+
+/* Grano de película: textura estática, sin blend modes */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes streak {
+  0% { transform: translate3d(-30%, 0, 0) rotate(-12deg); }
+  100% { transform: translate3d(130%, 0, 0) rotate(-12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
