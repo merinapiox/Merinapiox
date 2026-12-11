@@ -33,8 +33,8 @@ Jorge trabaja solo de momento y es becario en NTT Data. El proyecto también se 
 
 ## Brand Commitments
 - Nombre: NO2 Performance.
-- Logo: caja con borde blanco; N blanca sobre cuadrado negro, O negra sobre blanco, «2» en superíndice, PERFORMANCE debajo. Originales en `no2-performance/img/`.
-- Blanco y negro como el logo. Jorge rechazó: plateado/cromado, letras en contorno, tipografías anchas «arqueadas», el NO2 que se rellena y el coche dibujado en línea.
+- Logo actual (11-12-2026): NO² en cursiva, verde lima #DCFE45 sin fondo (`no2-performance/img/logo-no2-lima.png`, vector en `logo-no2.svg`). El logo anterior en cajas blanco/negro queda como referencia.
+- Negro de base con el verde lima del logo como acento. Jorge rechazó: plateado/cromado, letras en contorno, tipografías anchas «arqueadas», el NO2 que se rellena y el coche dibujado en línea.
 - Le gustan: la estructura, las transiciones, la navegación translúcida y mostrar el código real del CRM.
 
 ## Evidence on Hand

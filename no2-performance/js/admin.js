@@ -3,7 +3,7 @@ const API = window.NO2API, $ = s => document.querySelector(s), $$ = s => [...doc
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ESTADOS_R = ["pendiente", "confirmada", "en_curso", "terminada", "cancelada"];
 const ESTADOS_L = ["pendiente", "contactado", "demo", "piloto", "cliente", "descartado"];
-const COL = { pendiente: "#fcd57a", confirmada: "#ffffff", en_curso: "#cfcfcf", terminada: "#7ee38f", cancelada: "#777777", contactado: "#ffffff", demo: "#cfcfcf", piloto: "#fcd57a", cliente: "#7ee38f", descartado: "#777777" };
+const COL = { pendiente: "#fcd57a", confirmada: "#dcfe45", en_curso: "#cfcfcf", terminada: "#dcfe45", cancelada: "#777777", contactado: "#ffffff", demo: "#cfcfcf", piloto: "#fcd57a", cliente: "#dcfe45", descartado: "#777777" };
 const label = s => s.replace("_", " ").replace(/^./, c => c.toUpperCase());
 const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
 const fmtDate = d => new Date(d + "T12:00").toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short" });
