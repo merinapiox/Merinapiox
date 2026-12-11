@@ -37,7 +37,7 @@ setTimeout(() => loaded = true, 2500);
   pctEl.textContent = Math.floor(pct);
   loader.style.setProperty("--p", pct + "%");
   if (pct < 100) requestAnimationFrame(tick);
-  else setTimeout(() => { loader.classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); lightsOn(); setTimeout(() => showFile(0, true), 900); }, 250);
+  else setTimeout(() => { loader.classList.add("done"); document.body.classList.remove("loading"); document.body.classList.add("ready"); lightsOn(); }, 250);
 })();
 if (reduce) { loaded = true; }
 
@@ -159,6 +159,8 @@ $(".ed-tabs").addEventListener("keydown", e => {
   edAuto = false; showFile(i, false); edTabs[i].focus();
 });
 edCode.innerHTML = highlight(FILES[0].code);
+const edObs = new IntersectionObserver(e => { if (e[0].isIntersecting) { edObs.disconnect(); showFile(0, true); } }, { threshold: .35 });
+edObs.observe($(".editor"));
 edCode.parentElement.style.setProperty("--lines", FILES[0].code.split("\n").length);
 
 const heroObs = new IntersectionObserver(e => heroVisible = e[0].isIntersecting);
@@ -180,7 +182,7 @@ if (fine && !reduce) $$(".magnetic").forEach(b => {
 });
 
 /* ---------- Scroll: navegación y barra de progreso ---------- */
-const nav = $("#nav"), prog = $("#navProgress"), heroGrid = $(".hero-grid");
+const nav = $("#nav"), prog = $("#navProgress"), heroGrid = $(".hero-inner");
 let lastY = 0;
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
@@ -204,10 +206,17 @@ burger.addEventListener("click", () => {
 });
 $$("a", links).forEach(a => a.addEventListener("click", () => { links.classList.remove("open"); burger.setAttribute("aria-expanded", false); }));
 
+// Resalta en el menú el capítulo (taller o software) o la sección en la que estás
+const chapterOf = el => { let c = "hero"; for (const s of $$("main > section[id]")) { if (s.id === "taller" || s.id === "software" || s.id === "nosotros" || s.id === "hero") c = s.id; if (s === el) break; } return c; };
 const secObs = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) $$("a", links).forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  if (!e.isIntersecting) return;
+  const id = e.target.id, ch = chapterOf(e.target);
+  $$("a", links).forEach(a => {
+    const h = a.getAttribute("href").slice(1);
+    a.classList.toggle("active", h === id || (h === ch && !(ch === "taller" && (id === "precios" || id === "reservar"))));
+  });
 }), { rootMargin: "-45% 0px -50% 0px" });
-$$("main section[id]").forEach(s => secObs.observe(s));
+$$("main > section[id]").forEach(s => secObs.observe(s));
 
 /* ---------- Revelado y contadores ---------- */
 function countUp(el) {
@@ -234,33 +243,30 @@ function bindTilt(el, amt = 6) {
 }
 $$(".tilt").forEach(el => bindTilt(el, 8));
 
-/* ---------- Servicios segmentados ---------- */
-const bento = $("#bento"), seg = $(".seg"), pill = $(".seg-pill");
-const layout = { particular: ["integral", "correccion-2", "carplay", "ceramico", "aranazos", "insonorizacion-4", "interior", "lavado-premium", "correccion-1", "insonorizacion-2"], empresa: ["pack-conce", "web-conce", "crm-conce"] };
-const sizeCls = { particular: ["xl", "", "wide", "wide", "", "", "", "wide", "wide"], empresa: ["xl", "", ""] };
-function renderSeg(which) {
-  bento.innerHTML = layout[which].slice(0, which === "particular" ? 9 : 3).map((id, i) => {
-    const s = byId(id);
-    const price = s.monthly ? (s.from ? `desde ${eur(s.from)} € <small>+ ${s.monthly} €/mes</small>` : `${s.monthly} €/mes <small>sin coste de alta</small>`) : `desde ${eur(s.from)} €`;
-    return `<article class="svc ${sizeCls[which][i]}" style="--i:${i}">
-      <div class="ico">${icon(id)}</div>
-      <h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
-      <span class="from">${price}</span></article>`;
-  }).join("");
-  $$(".svc", bento).forEach(el => bindTilt(el, 5));
-  $$("button", seg).forEach(b => b.setAttribute("aria-selected", b.dataset.seg === which));
-  const on = $(`[data-seg=${which}]`, seg);
-  pill.style.setProperty("--pl", on.offsetLeft + "px"); pill.style.setProperty("--pw", on.offsetWidth + "px");
-  bento.setAttribute("aria-labelledby", "tab-" + which);
-}
-$$("button", seg).forEach(b => b.addEventListener("click", () => renderSeg(b.dataset.seg)));
-seg.addEventListener("keydown", e => {
-  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const next = $('[aria-selected="false"]', seg); next.focus(); renderSeg(next.dataset.seg);
-});
-renderSeg("particular");
-addEventListener("resize", () => renderSeg($('[aria-selected="true"]', seg).dataset.seg));
-document.fonts && document.fonts.ready.then(() => renderSeg($('[aria-selected="true"]', seg).dataset.seg));
+/* ---------- Servicios del taller ---------- */
+const bento = $("#bento");
+const tallerIds = ["integral", "correccion-2", "carplay", "ceramico", "aranazos", "insonorizacion-4", "interior", "lavado-premium", "correccion-1"];
+const tallerCls = ["xl", "", "wide", "wide", "", "", "", "wide", "wide"];
+bento.innerHTML = tallerIds.map((id, i) => {
+  const s = byId(id);
+  return `<article class="svc ${tallerCls[i]}" style="--i:${i}">
+    <div class="ico">${icon(id)}</div>
+    <h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+    <span class="from">desde ${eur(s.from)} €</span></article>`;
+}).join("");
+$$(".svc", bento).forEach(el => bindTilt(el, 5));
+
+/* ---------- Planes para concesionarios ---------- */
+const plans = CAT.find(g => g.b2b).items;
+$("#planes").innerHTML = plans.map((s, i) => `<article class="plan${s.id === "pack-conce" ? " best" : ""} reveal">
+  <div class="ico">${icon(s.id)}</div>
+  <h3>${esc(s.name)}</h3>
+  <p class="plan-price"><b>${s.monthly} €</b><span>/mes</span></p>
+  <p class="plan-alta">${s.from ? `Alta ${eur(s.from)} €` : "Sin coste de alta"}</p>
+  <p class="muted">${esc(s.desc)}</p>
+  ${s.id === "pack-conce" ? '<span class="plan-tag">El más completo</span>' : ""}
+</article>`).join("");
+$$("#planes .reveal").forEach(el => revObs.observe(el));
 
 /* ---------- Antes / después ---------- */
 const ba = $("#ba"), baR = $("#baRange");
@@ -283,7 +289,7 @@ if (!reduce) {
 /* ---------- Configurador de precio + lista ---------- */
 const cService = $("#cService"), cSizes = $("#cSizes"), cCombo = $("#cCombo");
 const optGroups = (filter = () => true) => CAT.map(g => `<optgroup label="${esc(g.cat)}">${g.items.filter(filter).map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("")}</optgroup>`).join("");
-cService.innerHTML = optGroups(); cService.value = "integral";
+cService.innerHTML = optGroups(i => !i.monthly); cService.querySelectorAll("optgroup").forEach(g => { if (!g.children.length) g.remove(); }); cService.value = "integral";
 cSizes.insertAdjacentHTML("beforeend", SIZES.map((s, i) => `<label class="pill"><input type="radio" name="csize" value="${s.id}" ${i ? "" : "checked"}><span>${esc(s.label)}</span></label>`).join(""));
 function calc() {
   const s = byId(cService.value), sz = SIZES.find(z => z.id === $("input[name=csize]:checked").value);
@@ -313,7 +319,7 @@ $("#cBook").addEventListener("click", () => {
   const s = byId(cService.value); if (s.b2b) return;
   $("#bService").value = s.id; $("#bSize").value = $("input[name=csize]:checked").value;
 });
-$("#pricelist").innerHTML = CAT.map(g => `<div><h3>${esc(g.cat)}</h3><ul>${g.items.map(i => `<li><span>${esc(i.name)}</span><b>${i.monthly ? (i.from ? eur(i.from) + " € + " : "") + i.monthly + " €/mes" : "desde " + eur(i.from) + " €"}</b></li>`).join("")}</ul></div>`).join("");
+$("#pricelist").innerHTML = CAT.filter(g => !g.b2b).map(g => `<div><h3>${esc(g.cat)}</h3><ul>${g.items.map(i => `<li><span>${esc(i.name)}</span><b>${i.monthly ? (i.from ? eur(i.from) + " € + " : "") + i.monthly + " €/mes" : "desde " + eur(i.from) + " €"}</b></li>`).join("")}</ul></div>`).join("");
 
 /* ---------- Reserva ---------- */
 const SLOTS = ["09:00", "11:00", "13:00", "16:00", "18:00"];

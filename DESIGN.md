@@ -5,6 +5,9 @@ Sistema visual de la web de NO2 Performance (`no2-performance/`). Producto y pú
 ## Mundo
 Una cabina de detailing de noche: techo de hexágonos LED que se encienden, superficies negras, luz blanca y el verde lima del logo marcando lo que se puede tocar. Debajo conviven el taller y el código: la portada enseña el código real del CRM en un editor.
 
+## Estructura
+Portada con dos entradas (El taller / El software). Después, dos capítulos con título grande en cursiva y punto lima: **El taller** (servicios, antes/después, proceso, precios, reserva) y **El software** (código del CRM, cómo funciona, CRM y webs, planes, piloto). Cierra con Nosotros, FAQ y pie. El menú navega por capítulos; el logo va solo, sin PERFORMANCE.
+
 ## Color
 | Token | Valor | Uso |
 |---|---|---|

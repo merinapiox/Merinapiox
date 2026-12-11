@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NO2 Performance</title>
-<meta name="claude:search" content="Web de NO2 Performance, un taller de detailing, corrección de pintura, Apple CarPlay e insonorización que también crea webs y CRM para concesionarios. Estética negra con acentos verde lima y una cabina de detailing de hexágonos LED, un editor que escribe el código del CRM, barra de navegación translúcida, comparador antes y después, calculadora de precios y formulario de reserva de cita.">
+<meta name="claude:search" content="Web de NO2 Performance, un taller de detailing, corrección de pintura, Apple CarPlay e insonorización que también crea webs y CRM para concesionarios. Estética negra con acentos verde lima y una cabina de detailing de hexágonos LED, dos partes, el taller y el software con un editor que escribe el código del CRM, barra de navegación translúcida, comparador antes y después, calculadora de precios y formulario de reserva de cita.">
 <meta name="description" content="Detailing, corrección de pintura, reparación de arañazos, Apple CarPlay y Android Auto, insonorización de puertas, y webs y CRM para concesionarios.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/svg+xml" href="img/logo-no2.svg">
@@ -33,13 +33,12 @@
 <!-- Navegación translúcida -->
 <header class="nav" id="nav">
   <a href="#top" class="brand" aria-label="NO2 Performance, inicio">
-    <svg class="logo" viewBox="11 6 499 205" aria-hidden="true"><use href="#no2-mark"/></svg><span class="brand-t">PERFORMANCE</span>
+    <svg class="logo" viewBox="11 6 499 205" aria-hidden="true"><use href="#no2-mark"/></svg>
   </a>
   <nav class="links" id="links" aria-label="Principal">
-    <a href="#servicios">Servicios</a>
-    <a href="#resultados">Resultados</a>
-    <a href="#concesionarios">Concesionarios</a>
-    <a href="#precios">Precios</a>
+    <a href="#taller" data-ch="taller">Taller</a>
+    <a href="#precios" data-ch="taller">Precios</a>
+    <a href="#software" data-ch="software">Software</a>
     <a href="#nosotros">Nosotros</a>
   </nav>
   <a href="#reservar" class="btn btn-nav magnetic">Reservar cita</a>
@@ -49,63 +48,50 @@
 
 <main id="top">
 
-<!-- HERO: cabina de detailing (techo LED) + el código con el que construimos el CRM -->
+<!-- HERO: cabina de detailing con techo LED y dos entradas -->
 <section class="hero" id="hero">
   <div class="ceiling" aria-hidden="true">
     <svg viewBox="0 0 1800 620" id="hexes"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
   </div>
-  <div class="hero-grid">
-    <div class="hero-inner">
-      <h1 class="hero-title" aria-label="Tu coche, otro nivel.">
-        <span class="line" aria-hidden="true"><span class="w" style="--i:0">Tu</span> <span class="w" style="--i:1">coche,</span></span>
-        <span class="line" aria-hidden="true"><span class="w" style="--i:2">otro</span> <span class="w" style="--i:3">nivel.</span></span>
-      </h1>
-      <p class="hero-sub reveal">Detailing, pintura y electrónica para tu coche. Y el software que mueve a los concesionarios, escrito por nosotros.</p>
-      <div class="hero-cta reveal">
-        <a href="#reservar" class="btn btn-main magnetic"><span>Reserva tu cita</span></a>
-        <a href="#concesionarios" class="btn btn-ghost magnetic"><span>Soy concesionario</span></a>
-      </div>
+  <div class="hero-inner">
+    <h1 class="hero-title" aria-label="Tu coche, otro nivel.">
+      <span class="line" aria-hidden="true"><span class="w" style="--i:0">Tu</span> <span class="w" style="--i:1">coche,</span></span>
+      <span class="line" aria-hidden="true"><span class="w" style="--i:2">otro</span> <span class="w" style="--i:3">nivel.</span></span>
+    </h1>
+    <p class="hero-sub reveal">Un taller que cuida tu coche al detalle y un estudio que construye el software de tu concesionario. Elige por dónde empezar.</p>
+    <div class="doors reveal">
+      <a class="door" href="#taller">
+        <span class="door-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span>
+        <b>El taller</b>
+        <span class="door-txt">Detailing, corrección de pintura, arañazos, CarPlay e insonorización. Precio claro y reserva online.</span>
+        <span class="door-go">Ver servicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="door door-soft" href="#software">
+        <span class="door-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+        <b>El software</b>
+        <span class="door-txt">Web y CRM para concesionarios: tu stock en todos los portales y cada lead con su comercial.</span>
+        <span class="door-go">Ver cómo funciona <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
-
-    <figure class="editor reveal" aria-label="Código de ejemplo del CRM para concesionarios">
-      <div class="ed-top">
-        <span class="ed-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="ed-tabs" role="tablist" aria-label="Archivos">
-          <button role="tab" aria-selected="true" data-file="0">schema.sql</button>
-          <button role="tab" aria-selected="false" data-file="1">publicar.ts</button>
-          <button role="tab" aria-selected="false" data-file="2">leads.ts</button>
-        </div>
-      </div>
-      <pre class="ed-code" id="edCode"><code></code></pre>
-      <div class="ed-term" id="edTerm" aria-live="off"></div>
-      <figcaption class="ed-cap">Así construimos el CRM: base de datos con permisos por concesionario, publicación en portales y reparto de leads.</figcaption>
-    </figure>
   </div>
-  <a href="#stack" class="scroll-hint" aria-label="Bajar"><span></span></a>
+  <a href="#taller" class="scroll-hint" aria-label="Bajar al taller"><span></span></a>
 </section>
 
-<!-- Cómo funciona el CRM en la nube -->
-<section class="stack" id="stack" aria-labelledby="stackTitle">
-  <h2 id="stackTitle" class="stack-title">Cómo funciona el CRM por dentro</h2>
-  <ol class="flow">
-    <li><b>Tu web y tu panel</b><span>TypeScript y Next.js</span><small>Rápida, con tu dominio y tu stock</small></li>
-    <li><b>API segura</b><span>Edge Functions</span><small>Cada concesionario solo ve sus datos</small></li>
-    <li><b>Base de datos</b><span>PostgreSQL en Supabase</span><small>Alojada en servidores de la UE</small></li>
-    <li><b>Portales</b><span>coches.net, Milanuncios, Wallapop</span><small>Publicas una vez, aparece en todos</small></li>
-  </ol>
+<!-- ============ CAPÍTULO: EL TALLER ============ -->
+<section class="chapter" id="taller" aria-labelledby="tallerTitle">
+  <div class="ch-in">
+    <h2 class="ch-title reveal" id="tallerTitle">El taller<span>.</span></h2>
+    <p class="ch-sub reveal">Detailing, pintura, electrónica y confort. Trabajamos con cita, te damos el precio antes de empezar y te enseñamos el proceso.</p>
+  </div>
 </section>
 
 <!-- SERVICIOS -->
 <section class="band" id="servicios">
   <div class="head">
-    <h2 class="reveal">Todo lo que tu coche necesita.<br><span class="muted">Y lo que tu concesionario no sabía que necesitaba.</span></h2>
-    <div class="seg reveal" role="tablist" aria-label="Tipo de cliente">
-      <button role="tab" aria-selected="true" data-seg="particular" id="tab-particular">Para tu coche</button>
-      <button role="tab" aria-selected="false" data-seg="empresa" id="tab-empresa">Para concesionarios</button>
-      <span class="seg-pill"></span>
-    </div>
+    <h2 class="reveal">Todo lo que tu coche necesita</h2>
+    <a href="#precios" class="link-go reveal">Ver todos los precios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-  <div class="bento" id="bento" role="tabpanel" aria-live="polite"></div>
+  <div class="bento" id="bento"></div>
 </section>
 
 <!-- ANTES / DESPUÉS -->
@@ -138,65 +124,11 @@
   </ol>
 </section>
 
-<!-- CONCESIONARIOS -->
-<section class="band dealer" id="concesionarios">
-  <div class="dealer-copy">
-    <h2 class="reveal">Software para concesionarios, hecho por alguien que vive entre coches.</h2>
-    <p class="reveal">Una web rápida con tu stock y un CRM sencillo para tu equipo. Das de alta un coche una vez y se publica en tu web y en los portales. Los leads llegan a un solo sitio y nadie se queda sin respuesta.</p>
-    <div class="chips reveal">
-      <span>Stock y fichas</span><span>Leads unificados</span><span>Equipo y tareas</span><span>Multipublicación en portales</span><span>Web con SEO local</span>
-    </div>
-    <a href="#piloto" class="btn btn-main magnetic"><span>Quiero el piloto gratis</span></a>
-  </div>
-
-  <div class="crm reveal tilt" aria-label="Vista de ejemplo del CRM">
-    <div class="crm-top"><i></i><i></i><i></i><span>crm.no2performance.es</span></div>
-    <div class="crm-body">
-      <aside><b>NO<sub>2</sub> CRM</b><a class="on">Panel</a><a>Stock</a><a>Leads</a><a>Equipo</a><a>Portales</a></aside>
-      <div class="crm-main">
-        <div class="kpis">
-          <div><small>Vehículos en stock</small><strong data-count="48">0</strong></div>
-          <div><small>Leads esta semana</small><strong data-count="37">0</strong></div>
-          <div><small>Ventas del mes</small><strong data-count="12">0</strong></div>
-        </div>
-        <div class="crm-chart"><span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:48%"></span><span style="--h:75%"></span><span style="--h:58%"></span><span style="--h:88%"></span><span style="--h:70%"></span></div>
-        <table class="crm-table">
-          <tr><td>Seat León FR 2021</td><td><em class="ok">coches.net</em> <em class="ok">Milanuncios</em> <em class="ok">Wallapop</em></td><td class="r">18.900 €</td></tr>
-          <tr><td>BMW Serie 1 118d</td><td><em class="ok">coches.net</em> <em class="ok">Milanuncios</em> <em class="wait">Wallapop</em></td><td class="r">22.450 €</td></tr>
-          <tr><td>Kia Sportage HEV</td><td><em class="ok">coches.net</em> <em class="wait">Milanuncios</em> <em class="ok">Wallapop</em></td><td class="r">27.300 €</td></tr>
-        </table>
-      </div>
-    </div>
-    <p class="mock-note">Vista de ejemplo con datos ficticios</p>
-  </div>
-
-  <div class="webs">
-    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>autosgarcia.es</span></div><div class="bw bw1"><b>Encuentra tu próximo coche</b><div class="cards"><span></span><span></span><span></span></div></div></div>
-    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>motorplus.es/stock</span></div><div class="bw bw2"><b>48 vehículos disponibles</b><div class="rows"><span></span><span></span><span></span><span></span></div></div></div>
-    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>autosgarcia.es/seat-leon-fr</span></div><div class="bw bw3"><b>18.900 €</b><div class="car-mini"></div><em>Pedir cita para verlo</em></div></div>
-  </div>
-
-  <form class="card-form reveal" id="piloto" novalidate>
-    <h3>Piloto gratis de 30 días</h3>
-    <p class="muted">Buscamos 5 concesionarios para probar la web y el CRM sin coste. A cambio, solo tu opinión sincera.</p>
-    <div class="grid2">
-      <label>Concesionario<input name="empresa" required autocomplete="organization"></label>
-      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
-      <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
-      <label>Vehículos en stock<select name="stock"><option>Menos de 20</option><option>20 a 50</option><option>50 a 150</option><option>Más de 150</option></select></label>
-    </div>
-    <label>¿Qué es lo que más tiempo os quita hoy?<select name="dolor"><option>Publicar el stock en los portales</option><option>Responder y seguir los leads</option><option>No tener web propia o que no convierta</option><option>Organizar al equipo comercial</option><option>Otra cosa</option></select></label>
-    <label>Comentarios<textarea name="mensaje" rows="3"></textarea></label>
-    <button class="btn btn-main" type="submit"><span>Solicitar piloto</span></button>
-    <p class="form-msg" role="status"></p>
-  </form>
-</section>
-
 <!-- PRECIOS / CONFIGURADOR -->
 <section class="band" id="precios">
   <div class="head">
     <h2 class="reveal">Calcula tu precio</h2>
-    <p class="muted reveal">Precios orientativos con IVA incluido. El precio final lo cerramos al ver el coche, antes de empezar.</p>
+    <p class="muted reveal">Servicios del taller. Precios orientativos con IVA incluido. El precio final lo cerramos al ver el coche, antes de empezar.</p>
   </div>
   <div class="calc reveal">
     <div class="calc-in">
@@ -239,6 +171,106 @@
     <label>Notas<textarea name="notas" rows="2" placeholder="Estado del coche, dudas, si necesitas recogida…"></textarea></label>
     <label class="check"><input type="checkbox" name="rgpd" required> Acepto que NO2 Performance use estos datos para gestionar mi cita.</label>
     <button class="btn btn-main" type="submit"><span>Confirmar reserva</span></button>
+    <p class="form-msg" role="status"></p>
+  </form>
+</section>
+
+<!-- ============ CAPÍTULO: EL SOFTWARE ============ -->
+<section class="chapter chapter-soft" id="software" aria-labelledby="softTitle">
+  <div class="ch-in">
+    <h2 class="ch-title reveal" id="softTitle">El software<span>.</span></h2>
+    <p class="ch-sub reveal">Webs y CRM para concesionarios, escritos por nosotros y alojados en la nube. Así es por dentro.</p>
+  </div>
+</section>
+
+<section class="band soft-intro" id="codigo" aria-label="El código del CRM">
+  <div class="soft-copy">
+    <h3 class="reveal">Código propio, no una plantilla</h3>
+    <p class="reveal">Cada concesionario tiene sus datos separados por permisos en la base de datos. Un coche se publica una vez y sale en todos los portales. Cada lead entra con su comercial asignado.</p>
+    <ul class="ticks reveal">
+      <li>PostgreSQL con seguridad por filas</li>
+      <li>TypeScript con pruebas en cada cambio</li>
+      <li>Despliegue automático en servidores de la UE</li>
+    </ul>
+  </div>
+  <figure class="editor reveal" aria-label="Código de ejemplo del CRM para concesionarios">
+      <div class="ed-top">
+        <span class="ed-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="ed-tabs" role="tablist" aria-label="Archivos">
+          <button role="tab" aria-selected="true" data-file="0">schema.sql</button>
+          <button role="tab" aria-selected="false" data-file="1">publicar.ts</button>
+          <button role="tab" aria-selected="false" data-file="2">leads.ts</button>
+        </div>
+      </div>
+      <pre class="ed-code" id="edCode"><code></code></pre>
+      <div class="ed-term" id="edTerm" aria-live="off"></div>
+      <figcaption class="ed-cap">Así construimos el CRM: base de datos con permisos por concesionario, publicación en portales y reparto de leads.</figcaption>
+    </figure>
+</section>
+
+<!-- Cómo funciona el CRM en la nube -->
+<section class="stack" id="stack" aria-labelledby="stackTitle">
+  <h2 id="stackTitle" class="stack-title">Cómo funciona el CRM por dentro</h2>
+  <ol class="flow">
+    <li><b>Tu web y tu panel</b><span>TypeScript y Next.js</span><small>Rápida, con tu dominio y tu stock</small></li>
+    <li><b>API segura</b><span>Edge Functions</span><small>Cada concesionario solo ve sus datos</small></li>
+    <li><b>Base de datos</b><span>PostgreSQL en Supabase</span><small>Alojada en servidores de la UE</small></li>
+    <li><b>Portales</b><span>coches.net, Milanuncios, Wallapop</span><small>Publicas una vez, aparece en todos</small></li>
+  </ol>
+</section>
+
+<!-- CONCESIONARIOS -->
+<section class="band dealer" id="concesionarios">
+  <div class="dealer-copy">
+    <h2 class="reveal">Tu web y tu CRM, conectados</h2>
+    <p class="reveal">Una web rápida con tu stock y un CRM sencillo para tu equipo. Das de alta un coche una vez y se publica en tu web y en los portales. Los leads llegan a un solo sitio y nadie se queda sin respuesta.</p>
+    <div class="chips reveal">
+      <span>Stock y fichas</span><span>Leads unificados</span><span>Equipo y tareas</span><span>Multipublicación en portales</span><span>Web con SEO local</span>
+    </div>
+    <a href="#piloto" class="btn btn-main magnetic"><span>Quiero el piloto gratis</span></a>
+  </div>
+
+  <div class="crm reveal tilt" aria-label="Vista de ejemplo del CRM">
+    <div class="crm-top"><i></i><i></i><i></i><span>crm.no2performance.es</span></div>
+    <div class="crm-body">
+      <aside><b>NO<sub>2</sub> CRM</b><a class="on">Panel</a><a>Stock</a><a>Leads</a><a>Equipo</a><a>Portales</a></aside>
+      <div class="crm-main">
+        <div class="kpis">
+          <div><small>Vehículos en stock</small><strong data-count="48">0</strong></div>
+          <div><small>Leads esta semana</small><strong data-count="37">0</strong></div>
+          <div><small>Ventas del mes</small><strong data-count="12">0</strong></div>
+        </div>
+        <div class="crm-chart"><span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:48%"></span><span style="--h:75%"></span><span style="--h:58%"></span><span style="--h:88%"></span><span style="--h:70%"></span></div>
+        <table class="crm-table">
+          <tr><td>Seat León FR 2021</td><td><em class="ok">coches.net</em> <em class="ok">Milanuncios</em> <em class="ok">Wallapop</em></td><td class="r">18.900 €</td></tr>
+          <tr><td>BMW Serie 1 118d</td><td><em class="ok">coches.net</em> <em class="ok">Milanuncios</em> <em class="wait">Wallapop</em></td><td class="r">22.450 €</td></tr>
+          <tr><td>Kia Sportage HEV</td><td><em class="ok">coches.net</em> <em class="wait">Milanuncios</em> <em class="ok">Wallapop</em></td><td class="r">27.300 €</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="mock-note">Vista de ejemplo con datos ficticios</p>
+  </div>
+
+  <div class="webs">
+    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>autosgarcia.es</span></div><div class="bw bw1"><b>Encuentra tu próximo coche</b><div class="cards"><span></span><span></span><span></span></div></div></div>
+    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>motorplus.es/stock</span></div><div class="bw bw2"><b>48 vehículos disponibles</b><div class="rows"><span></span><span></span><span></span><span></span></div></div></div>
+    <div class="browser reveal tilt"><div class="crm-top"><i></i><i></i><i></i><span>autosgarcia.es/seat-leon-fr</span></div><div class="bw bw3"><b>18.900 €</b><div class="car-mini"></div><em>Pedir cita para verlo</em></div></div>
+  </div>
+
+  <div class="plans" id="planes" aria-label="Planes para concesionarios"></div>
+
+  <form class="card-form reveal" id="piloto" novalidate>
+    <h3>Piloto gratis de 30 días</h3>
+    <p class="muted">Buscamos 5 concesionarios para probar la web y el CRM sin coste. A cambio, solo tu opinión sincera.</p>
+    <div class="grid2">
+      <label>Concesionario<input name="empresa" required autocomplete="organization"></label>
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+      <label>Vehículos en stock<select name="stock"><option>Menos de 20</option><option>20 a 50</option><option>50 a 150</option><option>Más de 150</option></select></label>
+    </div>
+    <label>¿Qué es lo que más tiempo os quita hoy?<select name="dolor"><option>Publicar el stock en los portales</option><option>Responder y seguir los leads</option><option>No tener web propia o que no convierta</option><option>Organizar al equipo comercial</option><option>Otra cosa</option></select></label>
+    <label>Comentarios<textarea name="mensaje" rows="3"></textarea></label>
+    <button class="btn btn-main" type="submit"><span>Solicitar piloto</span></button>
     <p class="form-msg" role="status"></p>
   </form>
 </section>
