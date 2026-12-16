@@ -31,16 +31,3 @@ I am a Multiplatform Application Development (DAM) student and trainee focused o
 <div align="center">
   <img src="github-metrics.svg?v=1" alt="GitHub Statistics for Jorge Merino" />
 </div>
-
-<br/>
-
-<div align="center">
-  <h2>
-    <img src="https://api.iconify.design/simple-icons:openai.svg?color=%23E6EDF3" width="28" align="absmiddle" alt="OpenAI Logo" /> 
-    AI Certifications
-  </h2>
-
-  <br/>
-  
-  **OpenAI:** Codex Deployment Practitioner &nbsp;·&nbsp; OpenAI Technical Practitioner &nbsp;·&nbsp; ChatGPT Deployment Practitioner &nbsp;·&nbsp; AI Technical Practitioner
-</div>
